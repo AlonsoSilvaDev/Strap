@@ -108,6 +108,9 @@ namespace AveriStrap.UI.Elements.Base
             ApplyTheme();
         }
 
+        /// <summary>Añade un adorno por encima del contenido de la ventana.</summary>
+        protected void AddOverlay(Control overlay) => _backgroundHost?.Children.Add(overlay);
+
         private void ApplyWindowBackground()
         {
             if (_backgroundHost == null || _backgroundImage == null || _backgroundBorder == null)

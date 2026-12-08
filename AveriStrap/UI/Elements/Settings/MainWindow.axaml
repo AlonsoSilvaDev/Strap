@@ -39,6 +39,66 @@ SPDX-License-Identifier: MPL-2.0
                 <Setter Property="Background" Value="{DynamicResource SubtleFillColorTertiaryBrush}" />
             </Style>
         </Style>
+
+        <!-- las opciones entran deslizándose y reaccionan al ratón -->
+        <Style Selector=":is(Window).animado controls|OptionControl, :is(Window).animado controls|CardExpander, :is(Window).animado controls|CardAction">
+            <Style.Animations>
+                <Animation Duration="0:0:0.4" Delay="0:0:0.05" FillMode="Both" Easing="CubicEaseOut">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="TranslateTransform.Y" Value="22" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+        <Style Selector="controls|Card">
+            <Setter Property="RenderTransform" Value="none" />
+        </Style>
+        <Style Selector=":is(Window).animado controls|Card">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.15" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.2" />
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.25" Easing="BackEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="controls|Card:pointerover">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentButtonBackground}" />
+            <!-- hacia arriba: de lado se salía de la página y se cortaba -->
+            <Setter Property="RenderTransform" Value="translate(0px, -2px)" />
+        </Style>
+
+        <!-- iconos del menú lateral -->
+        <!-- iconos de color del menú lateral -->
+        <Style Selector="ui|FANavigationViewItem Border.ficha">
+            <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+            <Setter Property="RenderTransform" Value="scale(0.86)" />
+        </Style>
+        <Style Selector=":is(Window).animado ui|FANavigationViewItem Border.ficha">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.35" Easing="BackEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <!-- el hueco recorta lo que sobresale: crece solo hasta donde cabe -->
+        <Style Selector="ui|FANavigationViewItem:pointerover Border.ficha">
+            <Setter Property="RenderTransform" Value="scale(0.94) rotate(-9deg)" />
+        </Style>
+
+        <!-- opciones translúcidas y redondeadas -->
+        <Style Selector="controls|Card">
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Background" Value="#12FFFFFF" />
+        </Style>
+        <Style Selector="controls|Card:pointerover">
+            <Setter Property="Background" Value="#20FFFFFF" />
+        </Style>
     </base:AvaloniaWindow.Styles>
 
     <Grid x:Name="RootGrid" RowDefinitions="Auto,*,56">
@@ -237,14 +297,15 @@ SPDX-License-Identifier: MPL-2.0
             </ui:FANavigationView.MenuItems>
 
             <ui:FANavigationView.Content>
-                <Grid RowDefinitions="Auto,*">
+                <Grid RowDefinitions="Auto,Auto,*">
+                    <ContentControl x:Name="CabeceraPagina" Grid.Row="1" />
                     <ui:FAInfoBar
                         x:Name="AlertBar"
                         Grid.Row="0"
                         Margin="12,12,12,0"
                         IsClosable="False"
                         Severity="Informational" />
-                    <Panel Grid.Row="1">
+                    <Panel Grid.Row="2">
                         <TransitioningContentControl
                             x:Name="PageContentControl"
                             HorizontalAlignment="Stretch"

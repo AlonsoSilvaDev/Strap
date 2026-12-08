@@ -72,6 +72,16 @@ internal sealed partial class MainWindow : Base.AvaloniaWindow
     {
         Instance = this;
         InitializeComponent();
+        Classes.Set("animado", !App.Settings.Prop.DisableAnimations);
+        Categorias.Aplicar(NavView);
+
+        if (Seasonal.Navidad.Activa)
+        {
+            // poca nieve: aquí hay que poder leer
+            var capa = new Seasonal.CapaNavidad { Densidad = 0.3 };
+            AddOverlay(capa);
+            Seasonal.Navidad.ActivarSacudida(this, capa);
+        }
     }
 
     public MainWindow(bool showAlreadyRunningWarning) : this()
@@ -362,6 +372,8 @@ internal sealed partial class MainWindow : Base.AvaloniaWindow
         if (view == null) return;
 
         if (ReferenceEquals(pageControl.Content, view)) return;
+
+        CabeceraPagina.Content = Categorias.Cabecera(pageTag);
 
         if (pageControl.Content is Control previousPage
             && previousPage.DataContext is IDisposable previousViewModel

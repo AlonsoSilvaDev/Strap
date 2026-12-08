@@ -15,6 +15,7 @@ dotnet publish tools/puente-actualizacion -c Release -p:SetupPath=C:\ruta\AveriS
     <AssemblyName>AveriStrap-Installer</AssemblyName>
     <RootNamespace>AveriStrap.Puente</RootNamespace>
     <ApplicationIcon>../../build/win.ico</ApplicationIcon>
+    <ApplicationIcon Condition="'$(AVERISTRAP_ICONO)' != ''">$(AVERISTRAP_ICONO)</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(SetupPath)' != ''">

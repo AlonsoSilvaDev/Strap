@@ -61,6 +61,7 @@ namespace AveriStrap.Models.Persistable
 
         // Appearance Page
         public bool BootstrapperShowInfo { get; set; }
+        public bool SeasonalDecorations { get; set; } = true;
         public BootstrapperStyle BootstrapperStyle { get; set; } = BootstrapperStyle.FluentAeroDialog;
         public string? SelectedCustomTheme { get; set; }
         public ExternalEditorKind ExternalEditor { get; set; } = ExternalEditorKind.Auto;

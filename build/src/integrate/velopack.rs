@@ -51,7 +51,9 @@ pub fn pack(version: String, pack_dir: &std::path::Path, entitlements: Option<&s
 
     #[cfg(target_os = "windows")]
     {
-        let icon = path::git_root().join("build/win.ico");
+        let icon = std::env::var_os("AVERISTRAP_ICONO")
+            .map(std::path::PathBuf::from)
+            .unwrap_or_else(|| path::git_root().join("build/win.ico"));
         let install_icon = pack_dir.join("AppIcon.ico");
 
         if let Err(e) = std::fs::copy(&icon, &install_icon) {

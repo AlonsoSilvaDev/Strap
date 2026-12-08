@@ -11,7 +11,7 @@ SPDX-License-Identifier: MPL-2.0
   <Import Project="BuildMetadata.props" />
 
   <PropertyGroup>
-    <AppVersion Condition="'$(AppVersion)' == ''">1.1.5</AppVersion>
+    <AppVersion Condition="'$(AppVersion)' == ''">1.1.6</AppVersion>
     <InfAppVersion Condition="'$(InfAppVersion)' == ''">$(AppVersion)</InfAppVersion>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -29,6 +29,8 @@ SPDX-License-Identifier: MPL-2.0
     <NeutralLanguage>en</NeutralLanguage>
     <Description>A Fishstrap fork</Description>
     <ApplicationIcon>../build/win.ico</ApplicationIcon>
+    <!-- tools\compilar.ps1 pone esta variable en temporada de Navidad -->
+    <ApplicationIcon Condition="'$(AVERISTRAP_ICONO)' != ''">$(AVERISTRAP_ICONO)</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <WindowsPackageType>None</WindowsPackageType>
   </PropertyGroup>
@@ -36,6 +38,7 @@ SPDX-License-Identifier: MPL-2.0
   <!-- Resources needed by Avalonia -->
   <ItemGroup>
     <AvaloniaResource Include="Resources/**" />
+    <EmbeddedResource Include="../eventos.json" LogicalName="eventos.json" />
   </ItemGroup>
 
   <!-- NuGet packages -->

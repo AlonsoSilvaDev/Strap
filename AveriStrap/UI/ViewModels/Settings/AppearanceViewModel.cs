@@ -37,6 +37,12 @@ namespace AveriStrap.UI.ViewModels.Settings
         public IAsyncRelayCommand DeleteCustomThemeCommand => new AsyncRelayCommand(() => Task.Run(DeleteCustomTheme));
         public IAsyncRelayCommand RenameCustomThemeCommand => new AsyncRelayCommand(() => Task.Run(RenameCustomTheme));
 
+        public bool SeasonalDecorations
+        {
+            get => App.Settings.Prop.SeasonalDecorations;
+            set => App.Settings.Prop.SeasonalDecorations = value;
+        }
+
         private async void PreviewBootstrapper()
         {
             App.AveriRPC?.SetDialog("Preview Launcher");
@@ -171,6 +177,8 @@ namespace AveriStrap.UI.ViewModels.Settings
                     App.ApplyAnimationSettings();
                 else
                     App.RemoveAnimationSettings();
+
+                Elements.Settings.MainWindow.Instance?.Classes.Set("animado", !value);
             }
         }
 

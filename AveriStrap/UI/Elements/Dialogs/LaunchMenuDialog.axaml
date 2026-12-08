@@ -16,15 +16,161 @@ SPDX-License-Identifier: MPL-2.0
                      xmlns:enums="using:AveriStrap.Enums"
                      x:DataType="vm:LaunchMenuViewModel"
                      Title="AveriStrap"
+                     WindowDecorationsTheme="{StaticResource SettingsWindowDecorationsTheme}"
                      Width="420"
                      SizeToContent="Height"
                      CanResize="False"
                      WindowStartupLocation="CenterScreen">
 
+    <Window.Styles>
+        <Style Selector="controls|IconButton.menu">
+            <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+            <Setter Property="RenderTransform" Value="none" />
+        </Style>
+        <Style Selector=":is(Window).animado controls|IconButton.menu">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" Easing="BackEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="controls|IconButton.menu:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.035)" />
+        </Style>
+        <Style Selector="controls|IconButton.menu:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.95)" />
+        </Style>
+
+        <!-- los iconos se mueven al pasar el ratón -->
+        <Style Selector="controls|IconButton.menu /template/ ic|Lucide.icono">
+            <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+            <Setter Property="RenderTransform" Value="none" />
+        </Style>
+        <Style Selector=":is(Window).animado controls|IconButton.menu /template/ ic|Lucide.icono">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.35" Easing="BackEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="controls|IconButton.menu:pointerover /template/ ic|Lucide.icono">
+            <Setter Property="RenderTransform" Value="scale(1.3) rotate(-10deg)" />
+        </Style>
+        <Style Selector="controls|IconButton.ajustes:pointerover /template/ ic|Lucide.icono">
+            <Setter Property="RenderTransform" Value="scale(1.2) rotate(120deg)" />
+        </Style>
+
+        <Style Selector="controls|IconButton.jugar /template/ Button#PART_PrimaryButton">
+            <Setter Property="CornerRadius" Value="26,0,0,26" />
+        </Style>
+        <Style Selector="controls|IconButton.jugar /template/ Button#PART_SecondaryButton">
+            <Setter Property="CornerRadius" Value="0,26,26,0" />
+            <Setter Property="Padding" Value="14,0,18,0" />
+        </Style>
+
+        <Style Selector="controls|IconButton.secundario">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentButtonBackground}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+
+        <!-- entrada escalonada -->
+        <Style Selector=":is(Window).animado Panel.entra1">
+            <Style.Animations>
+                <Animation Duration="0:0:0.45" Delay="0:0:0.05" FillMode="Both" Easing="CubicEaseOut">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="TranslateTransform.Y" Value="22" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+        <Style Selector=":is(Window).animado Panel.entra2">
+            <Style.Animations>
+                <Animation Duration="0:0:0.45" Delay="0:0:0.18" FillMode="Both" Easing="CubicEaseOut">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="TranslateTransform.Y" Value="22" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+        <Style Selector=":is(Window).animado Panel.entra3">
+            <Style.Animations>
+                <Animation Duration="0:0:0.45" Delay="0:0:0.31" FillMode="Both" Easing="CubicEaseOut">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="TranslateTransform.Y" Value="22" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="TranslateTransform.Y" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <!-- el logo flota -->
+        <Style Selector=":is(Window).animado Image.flota">
+            <Style.Animations>
+                <Animation Duration="0:0:1.8" IterationCount="INFINITE" PlaybackDirection="Alternate" Easing="SineEaseInOut">
+                    <KeyFrame Cue="0%"><Setter Property="TranslateTransform.Y" Value="-3" /></KeyFrame>
+                    <KeyFrame Cue="100%"><Setter Property="TranslateTransform.Y" Value="3" /></KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <!-- onda que sale del botón de jugar -->
+        <Style Selector=":is(Window).animado Border.onda">
+            <Style.Animations>
+                <Animation Duration="0:0:2.2" IterationCount="INFINITE" Easing="CubicEaseOut">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0.8" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="1" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="1" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="ScaleTransform.ScaleX" Value="1.07" />
+                        <Setter Property="ScaleTransform.ScaleY" Value="1.35" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <!-- sin animaciones, la onda y el reflejo no se ven quietos -->
+        <Style Selector="Border.onda, Polygon.brillo">
+            <Setter Property="Opacity" Value="0" />
+        </Style>
+        <Style Selector=":is(Window).animado Polygon.brillo">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+
+        <!-- reflejo que cruza el botón de jugar -->
+        <Style Selector=":is(Window).animado Polygon.brillo">
+            <Style.Animations>
+                <Animation Duration="0:0:3.2" IterationCount="INFINITE">
+                    <KeyFrame Cue="0%"><Setter Property="TranslateTransform.X" Value="-70" /></KeyFrame>
+                    <KeyFrame Cue="40%"><Setter Property="TranslateTransform.X" Value="380" /></KeyFrame>
+                    <KeyFrame Cue="100%"><Setter Property="TranslateTransform.X" Value="380" /></KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+    </Window.Styles>
+
     <Grid>
-        <StackPanel Margin="32,0,32,32">
+        <StackPanel Name="MenuPanel" Margin="32,0,32,32">
+            <Panel Classes="entra1">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="16" Margin="0,8,0,24">
-                <Image Width="64" Height="64" Source="avares://AveriStrap/Resources/IconAveriStrap.png"
+                <Image Name="LogoImage" Classes="flota" Width="64" Height="64" Source="avares://AveriStrap/Resources/IconAveriStrap.png"
                        RenderOptions.BitmapInterpolationMode="HighQuality"/>
                 <StackPanel VerticalAlignment="Center">
                     <TextBlock Name="LaunchTitle" Text="AveriStrap" FontSize="28" FontWeight="Bold" />
@@ -33,12 +179,16 @@ SPDX-License-Identifier: MPL-2.0
                                Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
                 </StackPanel>
             </StackPanel>
+            </Panel>
 
-            <controls:IconButton Classes="DropDownButton"
-                                 Margin="0,0,0,8"
+            <Panel Classes="entra2" Margin="0,0,0,16">
+                <Border Classes="onda" CornerRadius="26" BorderThickness="2" IsHitTestVisible="False"
+                        BorderBrush="{DynamicResource AccentButtonBackground}" />
+            <controls:IconButton Name="LaunchButton"
+                                 Classes="DropDownButton Primary menu jugar"
                                  HorizontalAlignment="Stretch"
                                  Height="52"
-                                 CornerRadius="8"
+                                 CornerRadius="26"
                                  FontWeight="SemiBold"
                                  FontSize="14"
                                  Command="{Binding LaunchCommand}"
@@ -65,30 +215,38 @@ SPDX-License-Identifier: MPL-2.0
                     </MenuFlyout>
                 </controls:IconButton.Flyout>
             </controls:IconButton>
+                <Border CornerRadius="26" ClipToBounds="True" IsHitTestVisible="False">
+                    <Canvas>
+                        <Polygon Classes="brillo" Points="18,0 52,0 34,52 0,52" Fill="#45FFFFFF" />
+                    </Canvas>
+                </Border>
+            </Panel>
 
+            <Panel Classes="entra3">
             <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                 <controls:IconButton
                     Grid.Column="0"
+                    Classes="menu secundario ajustes"
                     Icon="Settings"
                     Content="{x:Static resources:Strings.Common_Settings}"
-                    CornerRadius="8"
-                    BorderThickness="0"
-                    Height="56"
+                    CornerRadius="24"
+                    Height="48"
                     Command="{Binding LaunchSettingsCommand}"
                     IconSize="24"
                     Padding="12,10" />
 
                 <controls:IconButton
                     Grid.Column="1"
+                    Classes="menu secundario"
                     Icon="MessageCircleMore"
                     Content="Discord"
-                    CornerRadius="8"
-                    Height="56"
-                    BorderThickness="0"
+                    CornerRadius="24"
+                    Height="48"
                     IconSize="24"
                     Command="{x:Static models:GlobalViewModel.OpenDiscordCommand}"
                     Padding="12,10" />
             </Grid>
+            </Panel>
         </StackPanel>
     </Grid>
 </base:AvaloniaWindow>

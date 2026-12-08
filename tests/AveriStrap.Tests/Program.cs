@@ -225,6 +225,82 @@ foreach (var (nombre, ajeno) in new[] { ("Froststrap", true), ("froststrap clás
     });
 }
 
+// traducción al español
+var textos = (string idioma) => System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(
+    File.ReadAllText(Path.Combine(raiz, "AveriStrap.Localisation", "Resources", "Translations", idioma + ".json")))!;
+var ingles = textos("en-US");
+var espanol = textos("es-ES");
+
+await Test("español: no falta ningún texto", () =>
+{
+    var faltan = ingles.Keys.Where(k => !espanol.TryGetValue(k, out var v) || string.IsNullOrWhiteSpace(v)).ToList();
+    Equal("", faltan.Count == 0 ? "" : $"faltan {faltan.Count}: {string.Join(", ", faltan.Take(5))}");
+    return Task.CompletedTask;
+});
+
+await Test("español: se respetan los huecos como {0} o {product}", () =>
+{
+    static string Huecos(string t) => string.Join(",", System.Text.RegularExpressions.Regex.Matches(t, @"\{[A-Za-z0-9_]+\}")
+        .Select(m => m.Value).Distinct().Order());
+    var mal = ingles.Keys.Where(k => espanol.ContainsKey(k) && Huecos(ingles[k]) != Huecos(espanol[k])).ToList();
+    Equal("", string.Join(", ", mal));
+    return Task.CompletedTask;
+});
+
+await Test("español: sin las traducciones erróneas conocidas", () =>
+{
+    string[] errores = ["Emprendedor", "sobriedad", "sobrio", "Volcán", "Discapacitado", "galleta", "Troncos", "horquilla",
+        "suscripción", "Contra el generador", "Solicitar empleo", "AveriStrap/AveriStrap", "AveriStrap y AveriStrap", "%comando%"];
+    var mal = espanol.Where(t => errores.Any(e => t.Value.Contains(e, StringComparison.OrdinalIgnoreCase))).Select(t => t.Key);
+    Equal("", string.Join(", ", mal));
+    return Task.CompletedTask;
+});
+
+const string json = """{"navidad":{"activo":true,"desde":"12-01","hasta":"01-06"},"halloween":{"activo":false,"desde":"10-20","hasta":"11-02"}}""";
+
+await Test("eventos: navidad cruza el año y respeta activo", () =>
+{
+    Equal(true, Eventos.Activo(json, "navidad", new DateTime(2026, 12, 1)));
+    Equal(true, Eventos.Activo(json, "navidad", new DateTime(2027, 1, 6, 23, 0, 0)));
+    Equal(false, Eventos.Activo(json, "navidad", new DateTime(2027, 1, 7)));
+    Equal(false, Eventos.Activo(json, "navidad", new DateTime(2026, 11, 30)));
+    Equal(false, Eventos.Activo(json, "halloween", new DateTime(2026, 10, 31)));
+    Equal(false, Eventos.Activo(json, "pascua", new DateTime(2026, 4, 1)));
+    Equal(false, Eventos.Activo("esto no es json", "navidad", new DateTime(2026, 12, 8)));
+    return Task.CompletedTask;
+});
+
+await Test("eventos: cuenta atrás", () =>
+{
+    Equal("Faltan 17 días para Navidad", Eventos.CuentaAtras(new DateTime(2026, 12, 8, 22, 0, 0)));
+    Equal("Falta 1 día para Nochebuena", Eventos.CuentaAtras(new DateTime(2026, 12, 23)));
+    Equal("¡Feliz Nochebuena!", Eventos.CuentaAtras(new DateTime(2026, 12, 24)));
+    Equal("¡Feliz Navidad!", Eventos.CuentaAtras(new DateTime(2026, 12, 25)));
+    Equal(null, Eventos.CuentaAtras(new DateTime(2026, 12, 26)));
+    Equal(null, Eventos.CuentaAtras(new DateTime(2027, 1, 3)));
+    return Task.CompletedTask;
+});
+
+await Test("sacudida: solo con varios cambios de sentido rápidos", () =>
+{
+    var d = new DetectorSacudida();
+    Equal(false, new[] { 0, 100, 200, 300, 400 }.Select((x, i) => d.Mover(x, i * 50)).Any(r => r));
+    var s = new DetectorSacudida();
+    Equal(true, new[] { 0, 100, 0, 100, 0 }.Select((x, i) => s.Mover(x, i * 80)).Any(r => r));
+    var lento = new DetectorSacudida();
+    Equal(false, new[] { 0, 100, 0, 100, 0 }.Select((x, i) => lento.Mover(x, i * 900)).Any(r => r));
+    return Task.CompletedTask;
+});
+
+await Test("rendimiento: cada modo pisa los mismos ajustes, así no quedan restos del anterior", () =>
+{
+    var claves = string.Join(",", ModoRendimiento.Equilibrado.Flags.Keys.Order());
+    Equal(claves, string.Join(",", ModoRendimiento.MaximoFps.Flags.Keys.Order()));
+    Equal(claves, string.Join(",", ModoRendimiento.Mejor.Flags.Keys.Order()));
+    Equal(true, ModoRendimiento.Equilibrado.Flags.Values.All(v => v is null));
+    return Task.CompletedTask;
+});
+
 Console.WriteLine(failures == 0 ? "\nTodas las pruebas pasan." : $"\n{failures} prueba(s) fallan.");
 return failures == 0 ? 0 : 1;
 

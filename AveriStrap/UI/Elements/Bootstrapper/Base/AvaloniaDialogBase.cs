@@ -96,6 +96,30 @@ namespace AveriStrap.UI.Elements.Bootstrapper.Base
             this.Closing += Dialog_Closing;
         }
 
+        private bool _decorado;
+
+        protected override void OnOpened(EventArgs e)
+        {
+            base.OnOpened(e);
+
+            // los temas personalizados no se tocan
+            if (_decorado || this is CustomDialog || !Seasonal.Navidad.Activa || Content is not Control contenido)
+                return;
+
+            _decorado = true;
+
+            var capa = new Seasonal.CapaNavidad { ConTrineo = true };
+            var panel = new Panel();
+
+            Content = null;
+            panel.Children.Add(contenido);
+            panel.Children.Add(capa);
+            panel.Children.Add(Seasonal.Navidad.Arbol(Height < 250 ? 34 : 50));
+            Content = panel;
+
+            Seasonal.Navidad.ActivarSacudida(this, capa);
+        }
+
         private void ApplyTaskbarState()
         {
             if (!OperatingSystem.IsWindows())

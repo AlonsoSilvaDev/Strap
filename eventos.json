@@ -1,0 +1,6 @@
+{
+  "navidad":     { "activo": true,  "desde": "12-01", "hasta": "01-06" },
+  "anoNuevo":    { "activo": false, "desde": "12-31", "hasta": "01-02" },
+  "sanValentin": { "activo": false, "desde": "02-10", "hasta": "02-15" },
+  "halloween":   { "activo": false, "desde": "10-20", "hasta": "11-02" }
+}

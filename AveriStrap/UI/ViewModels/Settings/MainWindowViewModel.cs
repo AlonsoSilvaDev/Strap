@@ -279,7 +279,7 @@ internal sealed class MainWindowViewModel : ObservableObject
         {
             object viewModel = GetOrCreatePage(pageId, createViewModel);
             SelectedPage = pageId;
-            CurrentPageTitle = title;
+            CurrentPageTitle = Elements.Settings.Categorias.Nombre(pageId) ?? title;
             CurrentPageDescription = description;
             CurrentPageIcon = _pageIconMap.TryGetValue(pageId, out var icon) ? icon : LucideIconNames.CircleQuestionMark;
             BreadcrumbItems = customBreadcrumbs ?? [];

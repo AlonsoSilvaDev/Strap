@@ -24,6 +24,12 @@ SPDX-License-Identifier: MPL-2.0
                 Description="{x:Static resources:Strings.Menu_Appearance_AveriStrap_Description}"
                 Margin="0,4,0,4" />
 
+            <controls:OptionControl
+                Header="Decoraciones de temporada"
+                Description="Nieve, luces y árbol en las fechas especiales. Se aplica al volver a abrir las ventanas.">
+                <ToggleSwitch IsChecked="{Binding SeasonalDecorations, Mode=TwoWay}" />
+            </controls:OptionControl>
+
             <controls:CardExpander
                 Header="{x:Static resources:Strings.Menu_Appearance_Custom_Theme_Title}"
                 Description="{x:Static resources:Strings.Menu_Appearance_Custom_Theme_Description}"

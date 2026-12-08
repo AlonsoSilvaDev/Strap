@@ -37,7 +37,7 @@ SPDX-License-Identifier: MPL-2.0
                     </Border.Transitions>
 
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                        <ic:Lucide Icon="{TemplateBinding Icon}"
+                        <ic:Lucide Classes="icono" Icon="{TemplateBinding Icon}"
                                    StrokeBrush="{TemplateBinding Foreground}"
                                    IsFilled="{TemplateBinding IsFilled}"
                                    Height="{TemplateBinding IconSize}"
@@ -136,7 +136,7 @@ SPDX-License-Identifier: MPL-2.0
                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                     Spacing="8">
-                            <ic:Lucide Icon="{TemplateBinding Icon}"
+                            <ic:Lucide Classes="icono" Icon="{TemplateBinding Icon}"
                                        StrokeBrush="{TemplateBinding Foreground}"
                                        IsFilled="{TemplateBinding IsFilled}"
                                        Height="{TemplateBinding IconSize}"

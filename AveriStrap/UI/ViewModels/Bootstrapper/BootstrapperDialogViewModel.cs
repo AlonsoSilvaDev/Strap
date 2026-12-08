@@ -15,7 +15,9 @@ namespace AveriStrap.UI.ViewModels.Bootstrapper
         public ICommand CancelInstallCommand => new RelayCommand(CancelInstall);
 
         public static string Title => App.Settings.Prop.BootstrapperTitle;
-        public IImage Icon { get; set; } = App.Settings.Prop.BootstrapperIcon.GetIcon().GetImageSource();
+        public IImage Icon { get; set; } = Elements.Seasonal.Navidad.Activa && App.Settings.Prop.BootstrapperIcon == BootstrapperIcon.IconAveriStrap
+            ? Elements.Seasonal.Navidad.Logo()
+            : App.Settings.Prop.BootstrapperIcon.GetIcon().GetImageSource();
         public string Message { get; set; } = "Please wait...";
         public bool ProgressIndeterminate { get; set; } = true;
         public int ProgressMaximum { get; set; }
